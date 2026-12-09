@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Club loyalty of top-100 players | Talent Dispersion</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script>
+    // Inside another page's frame, hide the site header and footer (that page has its own).
+    if (window.self !== window.top) document.documentElement.classList.add("embedded");
+  </script>
+  <style>
+    .wrap { flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 16px 24px 32px; }
+    .text { max-width: 900px; }
+    .embedded .site-header, .embedded .site-footer { display: none; }
+    .embedded body { min-height: 0; }
+    #loyalty-table caption { caption-side: top; text-align: left; padding: 0 0 8px; color: var(--navy); }
+    #loyalty-table thead th { padding: 0; vertical-align: bottom; }
+    .sort-btn { display: block; width: 100%; padding: 10px 14px; border: 0; background: transparent;
+                 color: var(--white); font: inherit; font-weight: bold; text-align: left; cursor: pointer; }
+    .sort-btn:hover, .sort-btn:focus-visible { text-decoration: underline; }
+    .sort-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: -4px; }
+    th[aria-sort="ascending"] .arrow::after { content: " \25B2"; }
+    th[aria-sort="descending"] .arrow::after { content: " \25BC"; }
+    #loyalty-table td { white-space: nowrap; }
+    #loyalty-table td:nth-child(n+3) { text-align: right; }
+    .n { font-size: 0.85em; }
+    .p-table caption { caption-side: top; text-align: left; padding: 0 0 8px; color: var(--navy); }
+    .p-table td:nth-child(n+2):nth-child(-n+5) { white-space: nowrap; text-align: right; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="site-title" href="../index.html"><span class="mark">&#9632;</span> Talent Dispersion</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li class="has-dropdown">
+            <button class="dropdown-toggle" type="button" aria-expanded="false" aria-controls="case-menu">Case Studies</button>
+            <ul class="dropdown" id="case-menu">
+              <li><a href="../case-arsenal.html">Women's Arsenal FC</a></li>
+              <li><a href="../case-barcelona.html">Barcelona Femení</a></li>
+              <li><a href="../case-kang.html">Michele Kang</a></li>
+            </ul>
+          </li>
+          <li><a href="../methodology.html">Methodology</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap">
+      <div class="table-wrap">
+        <table id="loyalty-table">
+          <caption>Loyalty of 2025 top-100 players to the five highest-ranked clubs in the UEFA women's club coefficient ranking, to 31 December 2025. Select a column header to sort; select it again to reverse the order.</caption>
+          <thead>
+            <tr>
+              <th scope="col" data-type="num" aria-sort="none"><button type="button" class="sort-btn">UEFA rank<span class="arrow" aria-hidden="true"></span></button></th>
+              <th scope="col" data-type="text" aria-sort="none"><button type="button" class="sort-btn">Club<span class="arrow" aria-hidden="true"></span></button></th>
+              <th scope="col" data-type="num" aria-sort="none"><button type="button" class="sort-btn">Top-100 players<span class="arrow" aria-hidden="true"></span></button></th>
+              <th scope="col" data-type="num" aria-sort="none"><button type="button" class="sort-btn">Median share of career at club<span class="arrow" aria-hidden="true"></span></button></th>
+              <th scope="col" data-type="num" aria-sort="none"><button type="button" class="sort-btn">Median years at club<span class="arrow" aria-hidden="true"></span></button></th>
+              <th scope="col" data-type="num" aria-sort="none"><button type="button" class="sort-btn">Players with half or more of career at club<span class="arrow" aria-hidden="true"></span></button></th>
+              <th scope="col" data-type="num" aria-sort="none"><button type="button" class="sort-btn">Academy or signed at 23 or younger: median share<span class="arrow" aria-hidden="true"></span></button></th>
+              <th scope="col" data-type="num" aria-sort="none"><button type="button" class="sort-btn">Academy or signed at 23 or younger: median years<span class="arrow" aria-hidden="true"></span></button></th>
+              <th scope="col" data-type="num" aria-sort="none"><button type="button" class="sort-btn">Signed at 24 or older: median share<span class="arrow" aria-hidden="true"></span></button></th>
+              <th scope="col" data-type="num" aria-sort="none"><button type="button" class="sort-btn">Signed at 24 or older: median years<span class="arrow" aria-hidden="true"></span></button></th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr><td data-value="1">1 (126)</td><td data-value="Barcelona"><strong>Barcelona</strong></td><td data-value="16">16</td><td data-value="49.5">49.5%</td><td data-value="5.0">5.0</td><td data-value="50.0">8 of 16 (50%)</td><td data-value="74.0">74.0% <span class="n">(n = 10)</span></td><td data-value="7.65">7.7</td><td data-value="19.5">19.5% <span class="n">(n = 6)</span></td><td data-value="2.7">2.7</td></tr>
+              <tr><td data-value="2">2 (107.75)</td><td data-value="OL Lyonnes">OL Lyonnes</td><td data-value="16">16</td><td data-value="24.5">24.5%</td><td data-value="2.5">2.5</td><td data-value="31.25">5 of 16 (31%)</td><td data-value="50.0">50.0% <span class="n">(n = 9)</span></td><td data-value="4.0">4.0</td><td data-value="10.0">10.0% <span class="n">(n = 7)</span></td><td data-value="1.5">1.5</td></tr>
+              <tr><td data-value="3">3 (98.5)</td><td data-value="Chelsea">Chelsea</td><td data-value="18">18</td><td data-value="25.0">25.0%</td><td data-value="2.5">2.5</td><td data-value="22.22222222222222">4 of 18 (22%)</td><td data-value="38.0">38.0% <span class="n">(n = 7)</span></td><td data-value="2.5">2.5</td><td data-value="18.0">18.0% <span class="n">(n = 11)</span></td><td data-value="2.0">2.0</td></tr>
+              <tr><td data-value="4">4 (81.25)</td><td data-value="Bayern Munich">Bayern Munich</td><td data-value="6">6</td><td data-value="28.5">28.5%</td><td data-value="3.25">3.2</td><td data-value="16.666666666666664">1 of 6 (17%)</td><td data-value="39.5">39.5% <span class="n">(n = 4)</span></td><td data-value="4.25">4.2</td><td data-value="11.0">11.0% <span class="n">(n = 2)</span></td><td data-value="1.75">1.8</td></tr>
+              <tr><td data-value="5">5 (79)</td><td data-value="Arsenal">Arsenal</td><td data-value="17">17</td><td data-value="37.0">37.0%</td><td data-value="4.0">4.0</td><td data-value="23.52941176470588">4 of 17 (24%)</td><td data-value="45.0">45.0% <span class="n">(n = 10)</span></td><td data-value="5.75">5.8</td><td data-value="36.0">36.0% <span class="n">(n = 7)</span></td><td data-value="2.5">2.5</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="text">
+        <h2>Reading the table</h2>
+        <p>Each row counts every player on the 2025 top-100 list who has played senior football for that club, whether or not she is still there. A player who has played for more than one of these clubs is counted once for each of them. A player's <em>share of career</em> is the number of years she spent at the club divided by the length of her senior career, both counted to 31 December 2025. A share of 100% means she has played her whole senior career at the club.</p>
+        <ul>
+          <li><strong>Median share of career at club:</strong> the middle value of that share across the club's top-100 players. Half of the players spent a larger share of their careers at the club and half a smaller one. With an even number of players it is the average of the two middle values.</li>
+          <li><strong>Median years at club:</strong> the middle number of years spent at the club, regardless of career length.</li>
+          <li><strong>Players with half or more of career at club:</strong> how many of the club's top-100 players spent at least 50% of their senior careers there. The table sorts this column by percentage, because the clubs have different numbers of players.</li>
+          <li><strong>Academy or signed at 23 or younger:</strong> players who came through the club's academy or joined when the signing year minus their birth year was 23 or less, the same age rule used for under-23 eligibility. Academy players are grouped with players signed at 23 or younger because no club has more than four academy players on the 2025 list, too few for a separate median to be meaningful. <em>n</em> is the number of such players.</li>
+          <li><strong>Signed at 24 or older:</strong> every other player, that is, players the club signed as established professionals.</li>
+        </ul>
+        <h2>What the numbers show</h2>
+        <p>Of the seven loyalty columns (the last seven), Barcelona has the highest value in all but one. Its top-100 players spent a median of 49.5% of their senior careers at the club, and 8 of 16 spent at least half of their careers there. The difference comes from the players Barcelona developed or signed young: their median share is 74.0%, over a median of 7.7 years.</p>
+        <p>Barcelona does not have the highest median share for players signed at 24 or older: Arsenal's is 36.0%, against 19.5% for Barcelona. This column measures how long a club keeps players it signed as established professionals, not how it develops young ones, so it neither supports nor weakens the reading that Barcelona's loyalty is built on its youth pipeline. Barcelona's figure is close to Chelsea's (18.0%) and above those of OL Lyonnes and Bayern Munich, and Barcelona still leads on median years for this group (2.7 against 2.5 for Arsenal). Arsenal's top players stay comparatively long whatever age they were signed at, while Barcelona's long stays are concentrated among the players it brought in young.</p>
+        <p>Bayern Munich is included because it ranks fourth in the UEFA coefficient table, but only 6 of its players appear on the 2025 top-100 list, and only 2 of them were signed at 24 or older. One player moving in or out of the club would change its medians substantially, so its figures should be read with caution.</p>
+        <h2>Are the differences statistically significant?</h2>
+        <div class="table-wrap">
+          <table class="p-table">
+            <caption>Significance tests. Unless stated, each compares Barcelona with the other four clubs combined (one-sided Mann&ndash;Whitney U test). <em>n</em> is Barcelona / comparison group.</caption>
+            <thead>
+              <tr><th scope="col">Comparison</th><th scope="col"><em>n</em></th><th scope="col">Barcelona median</th><th scope="col">Comparison median</th><th scope="col"><em>p</em>-value</th><th scope="col">Result</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>All players: share of career at club</td><td>16 / 57</td><td>49.5%</td><td>29.0%</td><td>p = 0.022</td><td>Significant at the 5% level</td></tr>
+              <tr><td>All players: years at club</td><td>16 / 57</td><td>5.0</td><td>2.5</td><td>p = 0.016</td><td>Significant at the 5% level</td></tr>
+              <tr><td>Academy or signed at 23 or younger: share of career at club</td><td>10 / 30</td><td>74.0%</td><td>42.5%</td><td>p = 0.020</td><td>Significant at the 5% level</td></tr>
+              <tr><td>Academy or signed at 23 or younger: years at club</td><td>10 / 30</td><td>7.7</td><td>3.8</td><td>p = 0.071</td><td>Significant at the 10% level, not at the 5% level</td></tr>
+              <tr><td>Signed at 24 or older: share of career at club</td><td>6 / 27</td><td>19.5%</td><td>17.0%</td><td>p = 0.329</td><td>Not significant</td></tr>
+              <tr><td>Signed at 24 or older: years at club</td><td>6 / 27</td><td>2.7</td><td>2.0</td><td>p = 0.103</td><td>Not significant</td></tr>
+              <tr><td>All players, share of career: Barcelona vs OL Lyonnes</td><td>16 / 16</td><td>49.5%</td><td>24.5%</td><td>p = 0.066</td><td>Significant at the 10% level, not at the 5% level</td></tr>
+              <tr><td>All players, share of career: Barcelona vs Chelsea</td><td>16 / 18</td><td>49.5%</td><td>25.0%</td><td>p = 0.018</td><td>Significant at the 5% level</td></tr>
+              <tr><td>All players, share of career: Barcelona vs Bayern Munich</td><td>16 / 6</td><td>49.5%</td><td>28.5%</td><td>p = 0.070</td><td>Significant at the 10% level, not at the 5% level</td></tr>
+              <tr><td>All players, share of career: Barcelona vs Arsenal</td><td>16 / 17</td><td>49.5%</td><td>37.0%</td><td>p = 0.148</td><td>Not significant</td></tr>
+              <tr><td>All players, share of career: all five clubs (Kruskal&ndash;Wallis)</td><td>73 in total</td><td>&ndash;</td><td>&ndash;</td><td>p = 0.211</td><td>Not significant</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>A <em>p</em>-value is the probability of seeing a difference at least this large if club made no difference to how long top players stay. A value below 0.05 is conventionally treated as significant; a value below 0.10 is weaker evidence that is still worth reporting. Because the hypothesis that Barcelona's top players stay longer was set before the data were collected, the comparisons with Barcelona are one-sided.</p>
+        <p><strong>Barcelona against the other four clubs combined.</strong> Barcelona's top-100 players spent a significantly larger share of their careers at the club (p = 0.022) and significantly more years there (p = 0.016). Within the players developed or signed young, the difference in share is also significant (p = 0.020), while the difference in years is significant only at the 10% level (p = 0.071). Part of the share result for young signings comes from the measure itself: a player signed young has a short career, so even a few seasons at one club give her a high share.</p>
+        <p><strong>Players signed at 24 or older.</strong> There is no significant difference between Barcelona and the other clubs in share (p = 0.329) or in years (p = 0.103). This is consistent with the reading above: Barcelona keeps its established signings about as long as other top clubs do, and its overall lead comes from the players it brought in young. Across all five clubs, the shares for this group differ at the 10% level (p = 0.060), mainly because Arsenal's established signings have stayed comparatively long.</p>
+        <p><strong>Barcelona against each club separately.</strong> The difference in share is significant at the 5% level against Chelsea (p = 0.018), significant at the 10% level against OL Lyonnes (p = 0.066) and Bayern Munich (p = 0.070), and not significant against Arsenal (p = 0.148). These one-to-one comparisons involve between 6 and 18 players per club, which is too few to detect a moderate difference reliably, so a result that is not significant here means the evidence is inconclusive rather than that the clubs are the same. Among players developed or signed young, Barcelona's share is significantly higher than Chelsea's (p = 0.049), Bayern Munich's (p = 0.024) and Arsenal's (p = 0.038), but not than OL Lyonnes' (p = 0.219), whose academy players Selma Bacha and Delphine Cascarino and early signings Wendie Renard and Ada Hegerberg have also spent most of their careers at the club.</p>
+        <p><strong>All five clubs at once.</strong> A Kruskal&ndash;Wallis test, which asks whether the five clubs differ at all, does not find a significant difference (p = 0.211). The data therefore support the statement that Barcelona's top players stay longer than those of the other top clubs taken together, but not a full ranking of the five clubs.</p>
+        <p>These players are not a random sample: they are every 2025 top-100 player who has played for these clubs. The tests should be read as asking how often a difference this large would appear if the same players had been assigned to clubs at random.</p>
+        <h2>Method notes</h2>
+        <p>A senior career starts with the player's first season in a club's senior first team. Reserve and B teams, youth teams and US college soccer are not counted. Time spent on loan away from a club is subtracted from her years there, and separate spells at the same club are added together. Moves made in 2026 are not reflected. Dates come from club announcements, Wikipedia and Soccerway, and are recorded to the nearest month where known and otherwise to the half-year. Each share is therefore accurate to within about half a season. All test results are listed in <a href="../data/loyalty_pvalues.csv">loyalty_pvalues.csv</a>.</p>
+      </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>Talent Dispersion</span>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+  <script>
+    // Sortable table: each header button sorts its column; pressing it again reverses the order.
+    (function () {
+      const table = document.getElementById("loyalty-table");
+      const headers = table.querySelectorAll("thead th");
+      headers.forEach((th, col) => {
+        th.querySelector("button").addEventListener("click", () => {
+          const asc = th.getAttribute("aria-sort") !== "ascending";
+          headers.forEach((h) => h.setAttribute("aria-sort", "none"));
+          th.setAttribute("aria-sort", asc ? "ascending" : "descending");
+          const numeric = th.dataset.type === "num";
+          const tbody = table.tBodies[0];
+          const rows = Array.from(tbody.rows);
+          rows.sort((a, b) => {
+            const x = a.cells[col].dataset.value, y = b.cells[col].dataset.value;
+            const d = numeric ? parseFloat(x) - parseFloat(y) : x.localeCompare(y);
+            return asc ? d : -d;
+          });
+          rows.forEach((r) => tbody.appendChild(r));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
