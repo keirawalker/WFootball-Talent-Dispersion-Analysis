@@ -1,18 +1,18 @@
 test,comparison,kind,group,metric,n_barcelona,n_comparison,median_barcelona,median_comparison,statistic,p_value,significance
 Mann-Whitney U (one-sided: Barcelona higher),Barcelona vs other four clubs combined,Pooled,All players,Share of career at club,16,57,49.5,29.0,607.5,0.022,Significant at the 5% level
 Mann-Whitney U (one-sided: Barcelona higher),Barcelona vs other four clubs combined,Pooled,All players,Years at club,16,57,5.0,2.5,617.5,0.0158,Significant at the 5% level
-Mann-Whitney U (one-sided: Barcelona higher),Barcelona vs other four clubs combined,Pooled,Academy or signed at 23 or younger,Share of career at club,10,30,74.0,42.5,216.0,0.0203,Significant at the 5% level
-Mann-Whitney U (one-sided: Barcelona higher),Barcelona vs other four clubs combined,Pooled,Academy or signed at 23 or younger,Years at club,10,30,7.65,3.75,197.5,0.0707,"Significant at the 10% level, not at the 5% level"
+Mann-Whitney U (one-sided: Barcelona higher),Barcelona vs other four clubs combined,Pooled,Academy or U23,Share of career at club,10,30,74.0,42.5,216.0,0.0203,Significant at the 5% level
+Mann-Whitney U (one-sided: Barcelona higher),Barcelona vs other four clubs combined,Pooled,Academy or U23,Years at club,10,30,7.65,3.75,197.5,0.0707,"Significant at the 10% level, not at the 5% level"
 Mann-Whitney U (one-sided: Barcelona higher),Barcelona vs other four clubs combined,Pooled,Signed at 24 or older,Share of career at club,6,27,19.5,17.0,91.0,0.3286,Not significant
 Mann-Whitney U (one-sided: Barcelona higher),Barcelona vs other four clubs combined,Pooled,Signed at 24 or older,Years at club,6,27,2.7,2.0,108.5,0.1026,Not significant
 Mann-Whitney U (one-sided: Barcelona higher),Barcelona vs OL Lyonnes,Pairwise,All players,Share of career at club,16,16,49.5,24.5,168.5,0.0657,"Significant at the 10% level, not at the 5% level"
 Mann-Whitney U (one-sided: Barcelona higher),Barcelona vs Chelsea,Pairwise,All players,Share of career at club,16,18,49.5,25.0,205.0,0.0184,Significant at the 5% level
 Mann-Whitney U (one-sided: Barcelona higher),Barcelona vs Bayern Munich,Pairwise,All players,Share of career at club,16,6,49.5,28.5,68.5,0.0701,"Significant at the 10% level, not at the 5% level"
 Mann-Whitney U (one-sided: Barcelona higher),Barcelona vs Arsenal,Pairwise,All players,Share of career at club,16,17,49.5,37.0,165.5,0.148,Not significant
-Mann-Whitney U (one-sided: Barcelona higher),Barcelona vs OL Lyonnes,Pairwise,Academy or signed at 23 or younger,Share of career at club,10,9,74.0,50.0,55.0,0.2186,Not significant
-Mann-Whitney U (one-sided: Barcelona higher),Barcelona vs Chelsea,Pairwise,Academy or signed at 23 or younger,Share of career at club,10,7,74.0,38.0,52.5,0.0485,Significant at the 5% level
-Mann-Whitney U (one-sided: Barcelona higher),Barcelona vs Bayern Munich,Pairwise,Academy or signed at 23 or younger,Share of career at club,10,4,74.0,39.5,34.5,0.0237,Significant at the 5% level
-Mann-Whitney U (one-sided: Barcelona higher),Barcelona vs Arsenal,Pairwise,Academy or signed at 23 or younger,Share of career at club,10,10,74.0,45.0,74.0,0.0377,Significant at the 5% level
+Mann-Whitney U (one-sided: Barcelona higher),Barcelona vs OL Lyonnes,Pairwise,Academy or U23,Share of career at club,10,9,74.0,50.0,55.0,0.2186,Not significant
+Mann-Whitney U (one-sided: Barcelona higher),Barcelona vs Chelsea,Pairwise,Academy or U23,Share of career at club,10,7,74.0,38.0,52.5,0.0485,Significant at the 5% level
+Mann-Whitney U (one-sided: Barcelona higher),Barcelona vs Bayern Munich,Pairwise,Academy or U23,Share of career at club,10,4,74.0,39.5,34.5,0.0237,Significant at the 5% level
+Mann-Whitney U (one-sided: Barcelona higher),Barcelona vs Arsenal,Pairwise,Academy or U23,Share of career at club,10,10,74.0,45.0,74.0,0.0377,Significant at the 5% level
 "Kruskal-Wallis (all five clubs, no direction)",All five clubs,All clubs,All players,Share of career at club,16,57,49.5,,5.85,0.211,Not significant
-"Kruskal-Wallis (all five clubs, no direction)",All five clubs,All clubs,Academy or signed at 23 or younger,Share of career at club,10,30,74.0,,5.42,0.2465,Not significant
+"Kruskal-Wallis (all five clubs, no direction)",All five clubs,All clubs,Academy or U23,Share of career at club,10,30,74.0,,5.42,0.2465,Not significant
 "Kruskal-Wallis (all five clubs, no direction)",All five clubs,All clubs,Signed at 24 or older,Share of career at club,6,27,19.5,,9.03,0.0604,"Significant at the 10% level, not at the 5% level"

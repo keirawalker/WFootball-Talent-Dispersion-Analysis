@@ -170,7 +170,7 @@ def chart_loyalty(df):
 
     # Legend: neutral symbols, so the legend explains the encoding rather than repeating the clubs
     legend_items = [
-        ("Academy or signed at 23 or younger (club colour)", "circle", INK, 12),
+        ("Academy or U23 (club colour)", "circle", INK, 12),
         ("Signed at 24 or older (grey)", "circle", GREY, 12),
         ("Star: at the club at the end of 2025", "star", INK, 15),
         ("Line: club median", "line-ns", INK, 16),

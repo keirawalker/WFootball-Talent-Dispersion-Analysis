@@ -77,7 +77,7 @@ def yrs(x):
 # five clubs differ at all, so it has no direction.
 GROUPS = {
     "All players": lambda d: d,
-    "Academy or signed at 23 or younger": lambda d: d[d.u23_signing == "Yes"],
+    "Academy or U23": lambda d: d[d.u23_signing == "Yes"],
     "Signed at 24 or older": lambda d: d[d.u23_signing == "No"],
 }
 METRICS = {"share_of_career": "Share of career at club", "years_at_club": "Years at club"}
@@ -100,7 +100,7 @@ def p_values(df):
         for metric in METRICS:
             a = g[g.club == FOCUS][metric]
             rows.append(mwu_row("Pooled", group, metric, a, g[g.club != FOCUS][metric], "other four clubs combined"))
-    for group in ["All players", "Academy or signed at 23 or younger"]:
+    for group in ["All players", "Academy or U23"]:
         g = GROUPS[group](df)
         for club in others:
             label = dict((c, l) for c, l, _ in CLUBS)[club]
@@ -143,8 +143,8 @@ COLUMNS = [
     ("Median share of career at club",                     "num"),
     ("Median years at club",                               "num"),
     ("Players with half or more of career at club",        "num"),
-    ("Academy or signed at 23 or younger: median share",   "num"),
-    ("Academy or signed at 23 or younger: median years",   "num"),
+    ("Academy or U23: median share",   "num"),
+    ("Academy or U23: median years",   "num"),
     ("Signed at 24 or older: median share",                "num"),
     ("Signed at 24 or older: median years",                "num"),
 ]
@@ -233,7 +233,7 @@ def notes_html(rows, pv):
         return float(q.iloc[0].p_value)
 
     SH, YR = "Share of career at club", "Years at club"
-    ALL, YOUNG, OLD = "All players", "Academy or signed at 23 or younger", "Signed at 24 or older"
+    ALL, YOUNG, OLD = "All players", "Academy or U23", "Signed at 24 or older"
     p_all, p_all_y = p("Pooled", ALL, SH), p("Pooled", ALL, YR)
     p_young, p_young_y = p("Pooled", YOUNG, SH), p("Pooled", YOUNG, YR)
     p_old, p_old_y = p("Pooled", OLD, SH), p("Pooled", OLD, YR)
@@ -251,7 +251,7 @@ def notes_html(rows, pv):
           <li><strong>Median share of career at club:</strong> the middle value of that share across the club's top-100 players. Half of the players spent a larger share of their careers at the club and half a smaller one. With an even number of players it is the average of the two middle values.</li>
           <li><strong>Median years at club:</strong> the middle number of years spent at the club, regardless of career length.</li>
           <li><strong>Players with half or more of career at club:</strong> how many of the club's top-100 players spent at least 50% of their senior careers there. The table sorts this column by percentage, because the clubs have different numbers of players.</li>
-          <li><strong>Academy or signed at 23 or younger:</strong> players who came through the club's academy or joined when the signing year minus their birth year was 23 or less, the same age rule used for under-23 eligibility. Academy players are grouped with players signed at 23 or younger because no club has more than four academy players on the 2025 list, too few for a separate median to be meaningful. <em>n</em> is the number of such players.</li>
+          <li><strong>Academy or U23:</strong> players who came through the club's academy or joined when the signing year minus their birth year was 23 or less, the same age rule used for under-23 eligibility. Academy players are grouped with players signed at 23 or younger because no club has more than four academy players on the 2025 list, too few for a separate median to be meaningful. <em>n</em> is the number of such players.</li>
           <li><strong>Signed at 24 or older:</strong> every other player, that is, players the club signed as established professionals.</li>
         </ul>
         <h2>What the numbers show</h2>
