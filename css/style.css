@@ -5,19 +5,19 @@
 
 :root {
   /* Base */
-  --bg: #F2F0EF;          /* page background */
+  --bg: #FFFFFF;          /* page background (white, for text contrast) */
   --surface: #fefefe;     /* Arsenal white: cards, table bodies, panels */
 
   /* Arsenal palette */
   --red: #ce0041;         /* primary red: outlines, header bar, table headers */
   --red-2: #ec0024;       /* secondary red: only where stated */
-  --navy: #113476;        /* headings, links, table outlines and body text */
-  --gold: #99824c;        /* body text, header text and highlights */
+  --navy: #113476;        /* body text, small text, links and table text */
+  --gold: #99824c;        /* large headings (h1, h2), outlines, borders and highlights */
   --white: #fefefe;
 
   /* Roles */
-  --text: var(--gold);    /* body text */
-  --heading: var(--navy); /* titles / headers */
+  --text: var(--navy);    /* body text */
+  --heading: var(--gold); /* h1 and h2 only (large text, 3.7:1 on white) */
 
   --font: "Times New Roman", Times, serif;
   --max-width: 1080px;
@@ -52,6 +52,7 @@ h1, h2, h3, h4 {
   text-transform: uppercase;   /* same style as the "Women's football · Data visualization" line */
   letter-spacing: 0.12em;
 }
+h3, h4 { color: var(--navy); }   /* below large-text size, so navy for contrast */
 h1 { letter-spacing: 0.08em; }
 h1 { font-size: 2.6rem; }
 h2 { font-size: 1.8rem; margin-top: 1.8em; }
@@ -72,7 +73,7 @@ a:focus-visible { color: var(--red); }
   outline-offset: 2px;
 }
 
-strong { color: var(--heading); font-weight: bold; }
+strong { color: var(--navy); font-weight: bold; }
 
 code {
   font-family: "Courier New", Courier, monospace;
@@ -90,7 +91,7 @@ code {
   padding: 0 24px;
 }
 
-/* ---------- Header & navigation (red bar, gold text) ---------- */
+/* ---------- Header & navigation (red bar, white text, gold detailing) ---------- */
 .site-header {
   background: var(--red);
   border-bottom: 3px solid var(--gold);
@@ -104,16 +105,16 @@ code {
   min-height: 64px;
 }
 
-.site-header :focus-visible { outline-color: var(--gold); }
+.site-header :focus-visible { outline-color: var(--white); }
 
 .site-title {
-  color: var(--gold);
+  color: var(--white);
   font-size: 1.2rem;
   text-decoration: none;
   letter-spacing: 0.02em;
 }
 .site-title:hover,
-.site-title:focus-visible { color: var(--white); }
+.site-title:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
 .site-title .mark { color: var(--gold); }
 
 .nav-toggle {
@@ -121,7 +122,7 @@ code {
   background: none;
   border: 2px solid var(--gold);
   border-radius: 0;
-  color: var(--gold);
+  color: var(--white);
   font-family: var(--font);
   font-size: 1rem;
   padding: 4px 12px;
@@ -139,14 +140,14 @@ code {
 .site-nav a {
   display: block;
   padding: 8px 14px;
-  color: var(--gold);
+  color: var(--white);
   text-decoration: none;
   border-bottom: 3px solid transparent;
 }
 .site-nav a:hover,
-.site-nav a:focus-visible { color: var(--white); }
+.site-nav a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
 .site-nav a[aria-current="page"] {
-  color: var(--gold);
+  color: var(--white);
   border-bottom-color: var(--gold);
 }
 
@@ -154,7 +155,7 @@ code {
 main { flex: 1; padding: 48px 0 64px; }
 
 .eyebrow {
-  color: var(--gold);
+  color: var(--navy);
   text-transform: uppercase;
   letter-spacing: 0.12em;
   font-size: 0.85rem;
@@ -179,7 +180,7 @@ main { flex: 1; padding: 48px 0 64px; }
   margin-bottom: 40px;
 }
 
-/* Stat tiles: white box, gold outline, bold red number, gold label */
+/* Stat tiles: white box, gold outline, bold red number, navy label */
 .stats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -200,7 +201,7 @@ main { flex: 1; padding: 48px 0 64px; }
   line-height: 1.1;
 }
 .stat .label {
-  color: var(--gold);
+  color: var(--navy);
   font-size: 0.95rem;
 }
 
@@ -278,7 +279,7 @@ main { flex: 1; padding: 48px 0 64px; }
   background: var(--red);
   color: var(--white);
 }
-.button .meta { color: var(--gold); font-size: 0.85rem; margin-left: 6px; }
+.button .meta { color: var(--navy); font-size: 0.85rem; margin-left: 6px; }
 .button:hover .meta,
 .button:focus-visible .meta { color: var(--white); }
 
@@ -413,7 +414,7 @@ a.tl-card:focus-visible { border-color: var(--navy); background: #f7f7f7; color:
 .tl-crest { width: 56px; height: 56px; object-fit: contain; margin: 8px 0; }
 .tl-crest-empty { display: block; border: 2px dashed var(--gold); border-radius: 50%; }
 .tl-name { font-weight: bold; line-height: 1.25; }
-.tl-club { color: var(--gold); font-size: 0.95rem; }
+.tl-club { color: var(--navy); font-size: 0.95rem; }
 .tl-tbd { border-style: dashed; }
 
 /* Year links under References */
@@ -431,7 +432,7 @@ a.tl-card:focus-visible { border-color: var(--navy); background: #f7f7f7; color:
   border-bottom: 3px solid transparent;
   border-radius: 0;
   padding: 8px 14px;
-  color: var(--gold);
+  color: var(--white);
   font-family: var(--font);
   font-size: inherit;
   line-height: inherit;
@@ -439,7 +440,7 @@ a.tl-card:focus-visible { border-color: var(--navy); background: #f7f7f7; color:
 }
 .dropdown-toggle::after { content: " \25BE"; font-size: 0.8em; }   /* small down arrow */
 .dropdown-toggle:hover,
-.dropdown-toggle:focus-visible { color: var(--white); }
+.dropdown-toggle:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
 .has-dropdown.is-current > .dropdown-toggle { border-bottom-color: var(--gold); }
 
 .site-nav .dropdown {
@@ -463,7 +464,7 @@ a.tl-card:focus-visible { border-color: var(--navy); background: #f7f7f7; color:
 .dropdown li { margin: 0; }
 .dropdown a,
 .dropdown-item { display: block; padding: 8px 14px; white-space: nowrap; }
-.dropdown-item.is-pending { color: var(--gold); opacity: 0.7; cursor: default; }   /* not linked yet */
+.dropdown-item.is-pending { color: var(--white); opacity: 0.7; cursor: default; }   /* not linked yet */
 
 /* Phones: the menu is already a stacked list, so show the case studies indented under the label */
 @media (max-width: 760px) {
