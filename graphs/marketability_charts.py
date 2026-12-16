@@ -9,7 +9,7 @@ Makes two interactive chart pages from data/wsl-followers.csv:
                                        by its top N players (slider, 1-10), with an option to count only
                                        each club's top players up to the smallest squad size.
 
-Highlighting: the top five clubs in the WSL table as of 4 December 2026, plus Arsenal (6th),
+Highlighting: the top five clubs in the WSL table as of 2 December 2026, plus Arsenal (6th),
 are shown in club colours. The other eight clubs are grey.
 
 Input (keep the repo's folder structure):
@@ -43,7 +43,7 @@ OTHER_SIZE = 7
 CLUB_SIZE = 10
 GOLD = "#99824c"
 
-TABLE_DATE = "4 December 2026"
+TABLE_DATE = "2 December 2026"
 
 # Highlighted clubs, in WSL table order (as of TABLE_DATE). Arsenal is the focus club.
 HIGHLIGHT = [
