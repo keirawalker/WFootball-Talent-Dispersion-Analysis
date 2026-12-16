@@ -37,7 +37,7 @@ WOMEN = "#ce0041"   # Arsenal red
 NAVY = "#113476"    # Arsenal navy
 GOLD = "#99824c"    # markers / outlines
 TEXT = "#000000"
-PAGE_BG = "#F2F0EF"
+PAGE_BG = "#FFFFFF"
 PLOT_BG = "#fefefe"
 GRID = "#e6e6e6"
 FONT = "Times New Roman, Times, serif"
@@ -93,7 +93,7 @@ def page(title, body, extra_head=""):
           <li class="has-dropdown">
             <button class="dropdown-toggle" type="button" aria-expanded="false" aria-controls="case-menu">Case Studies</button>
             <ul class="dropdown" id="case-menu">
-              <li><a href="case-arsenal.html">Women's Arsenal FC</a></li>
+              <li><a href="../case-arsenal.html">Women's Arsenal FC</a></li>
               <li><a href="../case-barcelona.html">Barcelona Femení</a></li>
               <li><a href="../case-kang.html">Michele Kang</a></li>
             </ul>

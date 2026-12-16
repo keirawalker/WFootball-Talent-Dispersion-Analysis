@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Michele Kang's clubs | Talent Dispersion</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script>
+    // Inside another page's frame, hide the site header and footer (that page has its own).
+    if (window.self !== window.top) document.documentElement.classList.add("embedded");
+  </script>
+  <style>
+    .wrap { flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 16px 24px 32px; }
+    .text { max-width: 900px; }
+    .embedded .site-header, .embedded .site-footer { display: none; }
+    .embedded body { min-height: 0; }
+    .chart-box { border: 10px solid #99824c; background: #333333; }
+    #kang-clubs caption { caption-side: top; text-align: left; padding: 0 0 8px; color: var(--navy); }
+    #kang-clubs tbody th { text-align: left; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="site-title" href="../index.html"><span class="mark">&#9632;</span> Talent Dispersion</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li class="has-dropdown">
+            <button class="dropdown-toggle" type="button" aria-expanded="false" aria-controls="case-menu">Case Studies</button>
+            <ul class="dropdown" id="case-menu">
+              <li><a href="../case-arsenal.html">Women's Arsenal FC</a></li>
+              <li><a href="../case-barcelona.html">Barcelona Femení</a></li>
+              <li><a href="../case-kang.html">Michele Kang</a></li>
+            </ul>
+          </li>
+          <li><a href="../methodology.html">Methodology</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="wrap">
+      <div class="table-wrap">
+        <table id="kang-clubs">
+          <caption>Clubs owned by Michele Kang, grouped under Kynisca Sports International.</caption>
+          <thead>
+            <tr><th scope="col">Club</th><th scope="col">League</th><th scope="col">Acquired</th><th scope="col">Owns the men's side?</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Washington Spirit</th><td>NWSL (United States)</td><td>March 2022</td><td>No</td></tr>
+            <tr><th scope="row">OL Lyonnes</th><td>Première Ligue (France)</td><td>2023</td><td>Yes (since June 2026)</td></tr>
+            <tr><th scope="row">London City Lionesses</th><td>Women's Super League (England)</td><td>December 2023</td><td>No</td></tr>
+          </tbody>
+        </table>
+      </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>Talent Dispersion</span>
+    </div>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

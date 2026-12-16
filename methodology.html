@@ -53,6 +53,7 @@
             <li><a href="#downloads">Downloads</a></li>
             <li><a href="#coverage">Coverage</a></li>
             <li><a href="#sources">Sources</a></li>
+            <li><a href="#figure-sources">Sources by figure</a></li>
             <li><a href="#collection">Collection</a></li>
             <li><a href="#checks">Checks</a></li>
             <li><a href="#corrections">Corrections</a></li>
@@ -131,6 +132,30 @@
                 that RSSSF does not yet have. <a href="https://www.futbol24.com/">futbol24.com</a>
               </li>
             </ul>
+          </section>
+
+          <section id="figure-sources">
+            <h2>Sources by figure</h2>
+            <p>Each figure on the site, the data file it is built from (all in the <code>data</code> folder) and where that data originally comes from. Figure numbers restart on each page.</p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th scope="col">Page</th><th scope="col">Figure</th><th scope="col">Data file</th><th scope="col">Original source</th></tr>
+                </thead>
+                <tbody>
+                <tr><td>Home</td><td>1&ndash;2</td><td>team_seasons.csv, matches_men_europe.csv</td><td>League tables and match results from RSSSF, the English Women's Football Database, openfootball and futbol24 (see Sources above)</td></tr>
+                <tr><td>How uneven are women's leagues?</td><td>1</td><td>team_seasons.csv, matches_men_europe.csv</td><td>As above</td></tr>
+                <tr><td>Is it one club or the whole system?</td><td>1</td><td>uwcl_knockout_stages_2016_2026.csv</td><td>UEFA Women's Champions League records (UEFA, 2026)</td></tr>
+                <tr><td>Is it one club or the whole system?</td><td>2</td><td>team_seasons.csv, uwcl_knockout_stages_2016_2026.csv</td><td>League tables as above; Champions League results from UEFA</td></tr>
+                <tr><td>Where does the balance come from?</td><td>1&ndash;2</td><td>womensT100.csv</td><td>The Guardian's annual lists of the 100 best female footballers, 2016&ndash;2025</td></tr>
+                <tr><td>Women's Arsenal FC</td><td>1&ndash;2</td><td>wsl-followers.csv</td><td>Instagram follower counts, collected by hand on 4 December 2026</td></tr>
+                <tr><td>Barcelona Femen&iacute;</td><td>1</td><td>womensT100.csv, womensT100_2026.csv</td><td>The Guardian's 2025 and 2026 top-100 lists</td></tr>
+                <tr><td>Barcelona Femen&iacute;</td><td>2&ndash;3</td><td>top100_2025_club_loyalty.csv, loyalty_pvalues.csv</td><td>Players from the Guardian's 2025 list; career dates from club announcements, Wikipedia and Soccerway; clubs from the UEFA women's club coefficient ranking; p-values calculated in loyalty_table.py</td></tr>
+                <tr><td>Michele Kang</td><td>1</td><td>kang_clubs.csv</td><td>Washington Spirit (2023), theScore (2026) and Sky Sports, as cited on the page</td></tr>
+                <tr><td>Michele Kang</td><td>2</td><td>nwsl_valuations_2022_2026.csv</td><td>Sportico's 2022 reporting and 2026 NWSL valuations</td></tr>
+                </tbody>
+              </table>
+            </div>
           </section>
 
           <section id="collection">

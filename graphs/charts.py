@@ -9,6 +9,9 @@ Builds the two interactive charts for the site, plus static PNG views for the PD
                                    women's league size.
     graphs/gd_by_position.html    goal difference per game by finishing position,
                                    women's vs men's league cut to the same size.
+    graphs/gd_gap_by_season.html  best-minus-worst gap season by season, one panel per
+                                   country, women's vs men's league. Buttons switch the
+                                   men's line between cut to the women's size and full.
     graphs/gd_gap_full.png, graphs/gd_gap_cut.png, graphs/gd_by_position.png
 
 How the men's leagues are cut
@@ -55,7 +58,7 @@ WOMEN = "#ce0041"   # Arsenal red
 MEN = "#113476"     # Arsenal navy
 GOLD = "#99824c"    # markers / outlines
 TEXT = "#000000"
-PAGE_BG = "#F2F0EF"
+PAGE_BG = "#FFFFFF"
 PLOT_BG = "#fefefe"
 GRID = "#e3dfdc"
 FONT = "Times New Roman, Times, serif"
@@ -187,7 +190,7 @@ def write_page(fig, path, page_title, paragraphs):
           <li class="has-dropdown">
             <button class="dropdown-toggle" type="button" aria-expanded="false" aria-controls="case-menu">Case Studies</button>
             <ul class="dropdown" id="case-menu">
-              <li><a href="case-arsenal.html">Women's Arsenal FC</a></li>
+              <li><a href="../case-arsenal.html">Women's Arsenal FC</a></li>
               <li><a href="../case-barcelona.html">Barcelona Femení</a></li>
               <li><a href="../case-kang.html">Michele Kang</a></li>
             </ul>
@@ -363,6 +366,91 @@ def chart_by_position(seasons):
     fig.write_image(OUT_DIR / "gd_by_position.png", width=1500, height=560, scale=2)
 
 
+# ----------------------------------------------------------------------------
+# Chart 3: best-minus-worst gap season by season
+# ----------------------------------------------------------------------------
+def season_label(country, key):
+    """'2018' -> '18–19' for European seasons; US seasons stay as the calendar year."""
+    return key if country == "USA" else f"{key[2:]}–{(int(key) + 1) % 100:02d}"
+
+
+def chart_gap_by_season(seasons):
+    countries = list(PAIRS)
+    fig = make_subplots(rows=1, cols=5, shared_yaxes=True, horizontal_spacing=0.025,
+                        subplot_titles=[f"{c}<br><span style='font-size:13px'>"
+                                        f"{PAIRS[c][0]} vs {PAIRS[c][1]}</span>"
+                                        for c in countries])
+    gap = lambda r, f: r[f][0] - r[f][-1]
+    series = (("women", "Women's league", WOMEN, "solid", True),
+              ("men_cut", "Men's league (cut to women's size)", MEN, "solid", True),
+              ("men_full", "Men's league (all teams)", MEN, "dash", False))
+    for i, country in enumerate(countries, start=1):
+        rows = seasons[country]
+        x = [season_label(country, r["season"]) for r in rows]
+        for field, name, color, dash, visible in series:
+            fig.add_scatter(
+                x=x, y=[gap(r, field) for r in rows], name=name, mode="lines+markers",
+                line=dict(color=color, width=3, dash=dash),
+                marker=dict(color=GOLD, size=9, line=dict(color=color, width=1.5)),
+                legendgroup=name, showlegend=(i == 1), visible=visible,
+                hovertemplate=f"<b>{country}</b>, %{{x}}<br>{name}<br>"
+                              "Gap: %{y:.2f} goals per game<extra></extra>",
+                row=1, col=i,
+            )
+        fig.update_xaxes(tickangle=-45, tickfont=dict(size=12), row=1, col=i)
+
+    base_layout(fig, "Gap between the best and worst team, season by season", 600)
+    fig.update_layout(margin=dict(t=170, r=20, b=150, l=80), legend=dict(y=-0.3))
+    fig.update_layout(title=dict(y=0.97, yanchor="top"))
+    fig.update_yaxes(title_text="Goals per game: 1st minus last", rangemode="tozero", row=1, col=1)
+    fig.update_annotations(font=dict(size=16, color=TEXT), yshift=6)
+    # Each panel has the three traces in the same order: women, men cut, men full.
+    vis = lambda show_cut: [v for _ in countries for v in (True, show_cut, not show_cut)]
+    fig.layout.updatemenus = [dict(
+        type="buttons", direction="right", active=0, showactive=True,
+        x=0.0, xanchor="left", y=1.2, yanchor="bottom",
+        bgcolor="white", bordercolor=WOMEN, borderwidth=1,
+        font=dict(family=FONT, size=15, color=TEXT),
+        buttons=[
+            dict(label="Men's leagues cut to women's size", method="update",
+                 args=[{"visible": vis(True)}]),
+            dict(label="Full men's leagues", method="update",
+                 args=[{"visible": vis(False)}]),
+        ],
+    )]
+
+    # Numbers for the text
+    europe_rows = [(c, r) for c in EUROPE for r in seasons[c]]
+    n_eu = len(europe_rows)
+    w_above_cut = sum(gap(r, "women") > gap(r, "men_cut") for _, r in europe_rows)
+    w_above_full = sum(gap(r, "women") > gap(r, "men_full") for _, r in europe_rows)
+    ger = seasons["Germany"]
+    usa = seasons["USA"]
+    usa_above_cut = sum(gap(r, "women") > gap(r, "men_cut") for r in usa)
+    paragraphs = [
+        "Each point is one season's gap between the first-placed and last-placed team, in goal "
+        "difference per game (Europe: 2018&ndash;19 to 2024&ndash;25; USA: 2018 to 2025, with no "
+        "NWSL regular season in 2020). The men's line starts cut to the size of the women's league, "
+        "the like-for-like comparison; the buttons switch to the full men's leagues.",
+        f"The difference between women's and men's football is consistent across seasons rather "
+        f"than the product of one or two unusual years. In all {n_eu} European league seasons, the "
+        f"women's gap is larger than the men's gap, whether the men's league is cut to the same "
+        f"size ({w_above_cut} of {n_eu}) or counted in full ({w_above_full} of {n_eu}). In the USA "
+        f"the women's gap is larger than the cut MLS gap in {usa_above_cut} of {len(usa)} seasons, "
+        f"but the two leagues are much closer than in Europe.",
+        f"There is no common trend towards wider or narrower gaps. Gaps swing considerably from one "
+        f"season to the next, so a single season says little on its own. The clearest change is "
+        f"in Germany, where the Frauen-Bundesliga gap fell from {gap(ger[0], 'women'):.1f} goals "
+        f"per game in 2018&ndash;19 to {gap(ger[-1], 'women'):.1f} in 2024&ndash;25, though it "
+        f"remains about twice the men's gap. In England, Spain and France the women's gap moves "
+        f"up and down without a clear direction.",
+        "Note: MLS match results aren't in the dataset, so the cut MLS line uses the top teams' "
+        "full-season goal difference rather than games among themselves.",
+    ]
+    write_page(fig, OUT_DIR / "gd_gap_by_season.html", "Best vs worst team gap by season",
+               paragraphs)
+
+
 def main():
     teams = pd.read_csv(TEAMS_FILE)
     matches = pd.read_csv(MATCHES_FILE)
@@ -371,6 +459,7 @@ def main():
 
     chart_gap(seasons)
     chart_by_position(seasons)
+    chart_gap_by_season(seasons)
     print(f"Saved charts to {OUT_DIR.relative_to(ROOT)}/")
 
 

@@ -39,50 +39,46 @@
 
       <section aria-labelledby="summary-heading">
         <h2 id="summary-heading">Summary</h2>
-        <p>text</p>
+        <p>On the surface, good players tend to have a baseline number of Instagram followers simply because they are good. Beyond that baseline, however, every player also has a marketability of her own, and Arsenal appears to be a club that may factor this in. Figures 1 and 2 show that Arsenal's players have the largest combined following in the Women's Super League and that this following is spread across the squad rather than concentrated in one or two stars. This is not proof of a deliberate strategy, but it suggests that Arsenal puts effort into building a team that fans get behind. The longer-term implications of that are yet to be seen.</p>
       </section>
 
       <section aria-labelledby="data-heading">
         <h2 id="data-heading">About the follower data</h2>
-        <p>text</p>
+        <p>The follower counts were collected by hand from each player's Instagram account on 4 December 2026 for 304 Women's Super League players: every player with minutes in the 2026&ndash;27 season, plus nine players absent through injury or maternity leave who would otherwise have qualified (Instagram, 2026). This is the only dataset used in this case study.</p>
       </section>
 
       <section aria-labelledby="distribution-heading">
         <h2 id="distribution-heading">Followers across the league</h2>
-        <p>text</p>
+        <p>Followers matter because they measure how many people a player can reach directly, which makes them a rough guide to her commercial value to her club and its sponsors. Figure 1 shows the follower count of every counted player, grouped by club.</p>
         <figure class="chart">
           <iframe class="chart-frame" src="graphs/followers_dotplot.html" height="1000" loading="lazy"
                   title="Instagram followers of every counted WSL player, 2026-27"></iframe>
-          <figcaption><a href="graphs/followers_dotplot.html">Open full page</a> &middot;
+          <figcaption><strong>Figure 1.</strong> Instagram followers of every counted WSL player, 2026-27. &middot; <a href="graphs/followers_dotplot.html">Open full page</a> &middot;
             Data: <a href="data/wsl-followers.csv" download>wsl-followers.csv</a></figcaption>
         </figure>
       </section>
 
       <section aria-labelledby="concentration-heading">
         <h2 id="concentration-heading">Depth versus concentration</h2>
-        <p>text</p>
+        <p>Figure 2 asks whether a club's following rests on a few stars or is spread across the squad, by showing what share of each club's total followers belongs to its most-followed players. Arsenal has both the largest total following in the league and one of the lowest shares held by its top players, so its following is broad rather than built on one name.</p>
         <figure class="chart">
           <iframe class="chart-frame" src="graphs/followers_concentration.html" height="920" loading="lazy"
                   title="Share of each club's followers held by its most-followed players"></iframe>
-          <figcaption><a href="graphs/followers_concentration.html">Open full page</a> &middot;
+          <figcaption><strong>Figure 2.</strong> Share of each club's followers held by its most-followed players. &middot; <a href="graphs/followers_concentration.html">Open full page</a> &middot;
             Data: <a href="data/wsl-followers.csv" download>wsl-followers.csv</a></figcaption>
         </figure>
       </section>
 
-      <section aria-labelledby="interpretation-heading">
-        <h2 id="interpretation-heading">Interpretation</h2>
-        <p>text</p>
-      </section>
 
       <section aria-labelledby="takeaways-heading">
         <h2 id="takeaways-heading">Takeaways</h2>
-        <p>text</p>
+        <p>Arsenal's squad combines quality with broad public appeal, and its following does not depend on a single player. The key question is whether this translates into a more positive financial outlook over the longer term. In the short term, women's football may simply be too young for anyone to know what follower numbers mean for a club's finances, but tracking how they affect profitability over the coming years is worthwhile, both for Arsenal and for any club deciding how much to invest in marketable players.</p>
       </section>
 
       <section aria-labelledby="references-heading">
         <h2 id="references-heading">References</h2>
         <ul class="reference-list">
-          <li>text</li>
+          <li>Instagram. (2026, December 4). <em>Follower counts for Women's Super League players, 2026&ndash;27</em> [Data set collected by hand]. https://www.instagram.com/</li>
         </ul>
       </section>
 
@@ -97,5 +93,18 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script>
+    // Size each chart frame to its full content so the charts show without an inner scrollbar.
+    document.querySelectorAll(".chart-frame").forEach((frame) => {
+      const fit = () => {
+        try {
+          const body = frame.contentDocument && frame.contentDocument.body;
+          if (body) frame.style.height = body.scrollHeight + "px";
+        } catch (e) { /* frame not readable: keep its height attribute */ }
+      };
+      frame.addEventListener("load", () => { fit(); setTimeout(fit, 600); });
+      window.addEventListener("resize", fit);
+    });
+  </script>
 </body>
 </html>

@@ -41,8 +41,26 @@
         <h1>How uneven are women's leagues?</h1>
       </section>
 
-      <section>
-        <p>Will add soon this part is unfinished.</p>
+      <section aria-labelledby="summary-heading">
+        <h2 id="summary-heading">Summary</h2>
+        <p>This question asks how much more uneven results are in women's top-flight leagues than in men's. It measures unevenness as the gap between the first-placed and last-placed team in goal difference per game. Across the four European leagues, that gap averages about 5.3 goals per game for women, against 2.8 for men, and 1.9 once each men's league is cut to the size of its women's league. This page looks at the gap season by season, to see whether the difference is consistent and whether it is changing.</p>
+      </section>
+
+      <section aria-labelledby="seasons-heading">
+        <h2 id="seasons-heading">The gap season by season</h2>
+        <p>Figure 1 shows the gap between the best and worst team in each season for each country's women's and men's league, so readers can see whether the difference holds every year or comes from a few unusual seasons.</p>
+        <figure class="chart">
+          <iframe class="chart-frame" src="graphs/gd_gap_by_season.html" height="1150" loading="lazy"
+                  title="Gap between the best and worst team, season by season"></iframe>
+          <figcaption><strong>Figure 1.</strong> Gap between the best and worst team, season by season. &middot; <a href="graphs/gd_gap_by_season.html">Open full page</a> &middot;
+            Data: <a href="data/team_seasons.csv" download>team_seasons.csv</a> &middot;
+            <a href="data/matches_men_europe.csv" download>matches_men_europe.csv</a></figcaption>
+        </figure>
+      </section>
+
+      <section aria-labelledby="takeaways-heading">
+        <h2 id="takeaways-heading">Takeaways</h2>
+        <p>The imbalance in women's football is a stable feature rather than the product of a few unusual seasons: in every one of the 28 European league seasons, the gap between the best and worst women's team is larger than in the men's league of the same country. The gaps are not yet closing in any consistent way. Germany's Frauen-Bundesliga has narrowed, though it remains about twice as uneven as the Bundesliga, while the English, Spanish and French leagues move up and down without a clear direction. The NWSL is the most even women's league and the closest to its men's counterpart.</p>
       </section>
 
     </div>
@@ -56,6 +74,19 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script>
+    // Size each chart frame to its full content so the charts show without an inner scrollbar.
+    document.querySelectorAll(".chart-frame").forEach((frame) => {
+      const fit = () => {
+        try {
+          const body = frame.contentDocument && frame.contentDocument.body;
+          if (body) frame.style.height = body.scrollHeight + "px";
+        } catch (e) { /* frame not readable: keep its height attribute */ }
+      };
+      frame.addEventListener("load", () => { fit(); setTimeout(fit, 600); });
+      window.addEventListener("resize", fit);
+    });
+  </script>
 </body>
 </html>
 
